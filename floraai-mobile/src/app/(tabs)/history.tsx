@@ -1,0 +1,106 @@
+import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+
+import { SeverityBadge } from "@/components/severity-badge";
+import { BrandColors } from "@/constants/theme";
+import { useScansInfinite } from "@/hooks/use-scans";
+import { formatRelativeTime } from "@/utils/format-date";
+
+export default function HistoryScreen() {
+  const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } =
+    useScansInfinite();
+  const allScans = data?.pages.flatMap((page) => page.content) ?? [];
+
+  return (
+    <SafeAreaView style={styles.flex} edges={["top"]}>
+      <Text style={styles.title}>History</Text>
+
+      {isLoading ? (
+        <Text style={styles.loadingText}>Loading…</Text>
+      ) : allScans.length === 0 ? (
+        <View style={styles.emptyState}>
+          <Text style={styles.emptyStateText}>No scans yet.</Text>
+        </View>
+      ) : (
+        <FlatList
+          data={allScans}
+          keyExtractor={(item) => item.id}
+          contentContainerStyle={styles.list}
+          renderItem={({ item }) => (
+            <View style={styles.row}>
+              <View style={styles.rowMain}>
+                <Text style={styles.disease}>{item.diseaseDisplayName}</Text>
+                <Text style={styles.meta}>
+                  {formatRelativeTime(item.createdAt)} ·{" "}
+                  {Math.round(item.confidence * 100)}% confidence
+                </Text>
+              </View>
+              <SeverityBadge severity={item.severity} />
+            </View>
+          )}
+          ListFooterComponent={
+            hasNextPage ? (
+              <Pressable
+                style={styles.loadMoreButton}
+                onPress={() => fetchNextPage()}
+                disabled={isFetchingNextPage}
+              >
+                <Text style={styles.loadMoreText}>
+                  {isFetchingNextPage ? "Loading…" : "Load More"}
+                </Text>
+              </Pressable>
+            ) : null
+          }
+        />
+      )}
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  flex: { flex: 1, backgroundColor: BrandColors.sandBackground },
+  title: {
+    fontSize: 26,
+    fontWeight: "700",
+    color: BrandColors.charcoalText,
+    padding: 20,
+    paddingBottom: 12,
+  },
+  loadingText: {
+    textAlign: "center",
+    marginTop: 40,
+    color: BrandColors.charcoalText,
+    opacity: 0.6,
+  },
+  emptyState: {
+    backgroundColor: "#FFFFFF",
+    borderRadius: 16,
+    padding: 20,
+    marginHorizontal: 20,
+  },
+  emptyStateText: {
+    color: BrandColors.charcoalText,
+    opacity: 0.6,
+    fontSize: 14,
+    textAlign: "center",
+  },
+  list: { paddingHorizontal: 20, gap: 8, paddingBottom: 20 },
+  row: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    backgroundColor: "#FFFFFF",
+    borderRadius: 14,
+    padding: 14,
+  },
+  rowMain: { flex: 1 },
+  disease: { fontSize: 15, fontWeight: "600", color: BrandColors.charcoalText },
+  meta: {
+    fontSize: 13,
+    color: BrandColors.charcoalText,
+    opacity: 0.5,
+    marginTop: 2,
+  },
+  loadMoreButton: { alignItems: "center", padding: 14 },
+  loadMoreText: { color: BrandColors.sagePrimary, fontWeight: "600" },
+});
