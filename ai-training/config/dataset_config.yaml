@@ -1,0 +1,37 @@
+# Dataset acquisition + split configuration for FloraAI's crop-disease classifier.
+# Kept separate from train_config.yaml: this config affects *what data exists*
+# and is reproducibility-critical (same seed -> same split, always), whereas
+# train_config.yaml affects *how we train on it* and changes far more often
+# during experimentation.
+
+dataset:
+  name: plantvillage
+  # Public GitHub mirror — no account, no API key, no rate limits for a single
+  # archive download. Confirmed default branch is `master` (2026-08).
+  source_url: "https://github.com/spMohanty/PlantVillage-Dataset/archive/refs/heads/master.zip"
+  # Name of the top-level folder inside the extracted zip.
+  extracted_root_dirname: "PlantVillage-Dataset-master"
+  # We deliberately use the full-color, non-augmented variant — closest to
+  # what a phone camera actually captures. grayscale/segmented variants in
+  # the same repo would teach the model to expect pre-processed input it
+  # will never see in production.
+  variant_subpath: "raw/color"
+  # Sanity thresholds used to detect a corrupt/partial download or a mirror
+  # structure change, rather than silently training on broken data.
+  min_expected_classes: 30
+  min_expected_images: 50000
+
+split:
+  train_ratio: 0.8
+  val_ratio: 0.1
+  test_ratio: 0.1
+  # Fixed seed: reruns produce an identical split, so two training runs are
+  # comparable and a bug fix in prep doesn't accidentally leak a test image
+  # into train on the next run.
+  random_seed: 42
+  # Cap train-split class imbalance to at most this ratio (largest class's
+  # count / smallest). Classes below the floor get oversampled via
+  # duplication — each duplicate still receives independent random
+  # augmentation every epoch, so it isn't a literal repeated input.
+  # Set to null to disable balancing entirely.
+  balance_max_ratio: 5.0

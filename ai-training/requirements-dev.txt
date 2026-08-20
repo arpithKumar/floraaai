@@ -1,0 +1,6 @@
+pytest==8.3.3
+black==24.10.0
+ruff==0.7.0
+mypy==1.13.0
+jupyterlab==4.2.5
+ipykernel==6.29.5

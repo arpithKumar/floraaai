@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: floraai-backend
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+floraai:
+  storage:
+    bucket: floraai-scans
+    endpoint: http://localhost:9000
+    access-key: minio_admin
+    secret-key: floraai-secret
+  inference-service:
+    base-url: http://localhost:8000
+  jwt:
+    secret: "PnwSVCuzVORmqN5WrnKNsTCgFHJgVKnMjm0TEKWm5ft"
+    access-token-expiration-minutes: 15

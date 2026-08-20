@@ -1,0 +1,54 @@
+# Training hyperparameters for the FloraAI crop-disease classifier
+# (yolov8n-cls fine-tuned on the prepared PlantVillage split).
+#
+# Every augmentation argument below is one Ultralytics actually applies to
+# classification training — verified against the docs, since detection-only
+# arguments (degrees, shear, translate, mosaic, mixup, cutmix) are silently
+# ignored for task=classify and would be misleading to list here.
+#
+# No class-imbalance argument appears here on purpose: Ultralytics' cls_pw
+# is detection-only. The 36.2x imbalance found during exploration is
+# already handled upstream, in prepare_dataset.py's balance_train_split().
+
+model: yolov8n-cls.pt
+
+# Native PlantVillage resolution (confirmed during exploration — every
+# sampled image was exactly 256x256) — training at this size avoids
+# resize interpolation artifacts from up/downsampling.
+imgsz: 256
+
+# 32GB unified memory (M2 Max) comfortably supports this for a nano
+# classification model at 256px. Lower it if you see memory pressure.
+batch: 128
+
+epochs: 30
+patience: 10   # stop early if val accuracy hasn't improved in 10 epochs
+device: mps    # explicit — avoids silently falling back to CPU
+workers: 6     # macOS multiprocessing overhead is higher than Linux;
+               # 6 tends to beat both very low and very high worker counts
+seed: 42       # matches dataset_config.yaml's split seed
+
+# --- Augmentation (classification-applicable arguments only) ---
+
+# Hue kept deliberately conservative: disease diagnosis is partly
+# color-based (chlorosis/yellowing, browning), so heavy hue distortion
+# risks corrupting the actual diagnostic signal, not just background noise.
+hsv_h: 0.015
+hsv_s: 0.4
+# Brightness jitter kept at full default strength on purpose — this is the
+# one that directly targets the real-world lighting variation (indoor
+# bulbs, outdoor sun, shade) the sample-image review flagged as a gap.
+hsv_v: 0.4
+
+# Leaves have no canonical orientation in a photo — safe to flip both axes.
+fliplr: 0.5
+flipud: 0.5
+
+# Simulates varying camera distance/zoom.
+scale: 0.5
+
+# Simulates partial occlusion / a leaf not fully in frame — relevant since
+# real photos won't isolate the leaf as cleanly as PlantVillage does.
+erasing: 0.4
+
+auto_augment: randaugment

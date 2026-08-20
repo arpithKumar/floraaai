@@ -1,0 +1,23 @@
+# Environments
+.venv/
+__pycache__/
+*.pyc
+
+# Data — never commit datasets to git
+data/raw/
+data/processed/
+data/real_world_validation/
+
+# Trained model weights — large binaries, don't belong in git history
+models/*.pt
+models/*.onnx
+models/*.mlpackage
+
+# Training run artifacts (Ultralytics writes here by default)
+runs/
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Env secrets
+.env

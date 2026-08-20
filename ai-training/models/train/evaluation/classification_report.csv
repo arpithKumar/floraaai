@@ -1,0 +1,41 @@
+,precision,recall,f1-score,support
+Tomato___Early_blight,0.9789473684210527,0.93,0.9538461538461539,100.0
+Corn_(maize)___Northern_Leaf_Blight,0.9894736842105263,0.9591836734693877,0.9740932642487047,98.0
+Tomato___Spider_mites Two-spotted_spider_mite,0.9939393939393939,0.9761904761904762,0.984984984984985,168.0
+Potato___Late_blight,1.0,0.98,0.98989898989899,100.0
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,0.9433962264150944,0.9803921568627451,0.9615384615384616,51.0
+Apple___Apple_scab,1.0,0.9841269841269841,0.992,63.0
+Tomato___Late_blight,0.9692307692307692,0.9895287958115183,0.9792746113989638,191.0
+Tomato___Bacterial_spot,0.9906103286384976,0.9906103286384976,0.9906103286384976,213.0
+Grape___Esca_(Black_Measles),1.0,0.9928057553956835,0.9963898916967509,139.0
+Tomato___Target_Spot,0.9722222222222222,0.9929078014184397,0.9824561403508771,141.0
+"Pepper,_bell___healthy",1.0,0.9932432432432432,0.9966101694915255,148.0
+Apple___healthy,0.9939393939393939,0.9939393939393939,0.9939393939393939,165.0
+Tomato___Tomato_Yellow_Leaf_Curl_Virus,1.0,0.996268656716418,0.9981308411214953,536.0
+Tomato___Septoria_leaf_spot,0.9725274725274725,1.0,0.9860724233983287,177.0
+Strawberry___healthy,1.0,1.0,1.0,45.0
+Strawberry___Leaf_scorch,0.9910714285714286,1.0,0.9955156950672646,111.0
+Squash___Powdery_mildew,1.0,1.0,1.0,184.0
+Soybean___healthy,0.9980392156862745,1.0,0.9990186457311089,509.0
+Raspberry___healthy,1.0,1.0,1.0,37.0
+Potato___healthy,1.0,1.0,1.0,15.0
+Tomato___Leaf_Mold,1.0,1.0,1.0,95.0
+"Pepper,_bell___Bacterial_spot",1.0,1.0,1.0,99.0
+Tomato___Tomato_mosaic_virus,1.0,1.0,1.0,37.0
+Peach___healthy,1.0,1.0,1.0,36.0
+Peach___Bacterial_spot,1.0,1.0,1.0,230.0
+Orange___Haunglongbing_(Citrus_greening),1.0,1.0,1.0,551.0
+Grape___healthy,1.0,1.0,1.0,42.0
+Grape___Leaf_blight_(Isariopsis_Leaf_Spot),1.0,1.0,1.0,108.0
+Grape___Black_rot,0.9915966386554622,1.0,0.9957805907172996,118.0
+Corn_(maize)___healthy,1.0,1.0,1.0,116.0
+Corn_(maize)___Common_rust_,0.9917355371900827,1.0,0.995850622406639,120.0
+Cherry_(including_sour)___healthy,1.0,1.0,1.0,85.0
+Cherry_(including_sour)___Powdery_mildew,1.0,1.0,1.0,105.0
+Blueberry___healthy,1.0,1.0,1.0,150.0
+Apple___Cedar_apple_rust,1.0,1.0,1.0,27.0
+Apple___Black_rot,1.0,1.0,1.0,62.0
+Potato___Early_blight,1.0,1.0,1.0,100.0
+Tomato___healthy,1.0,1.0,1.0,159.0
+macro avg,0.9941244652538861,0.9936630859424418,0.9938424002230377,5431.0
+weighted avg,0.9947209563059094,0.9946602835573559,0.9946513951187188,5431.0

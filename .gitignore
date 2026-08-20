@@ -1,0 +1,77 @@
+# Internal planning doc — not meant to be part of the repo history
+PLAN.md
+
+# macOS
+.DS_Store
+
+# Editor / IDE / tooling
+.idea/
+.vscode/
+.claude/
+*.iml
+*.swp
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Env files (all sub-projects)
+.env
+.env.local
+.env.*.local
+
+# ---------------------------------------------------------------------------
+# ai-training/ (Python, conda)
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+ai-training/data/raw/
+ai-training/data/processed/
+ai-training/data/real_world_validation/
+ai-training/models/*.pt
+ai-training/models/*.onnx
+ai-training/models/*.mlpackage
+ai-training/runs/
+
+# ---------------------------------------------------------------------------
+# ai-service/ (Python, conda)
+# ---------------------------------------------------------------------------
+ai-service/models/*.pt
+ai-service/models/*.onnx
+ai-service/models/*.mlpackage
+
+# ---------------------------------------------------------------------------
+# floraai-backend/ (Kotlin, Gradle)
+# ---------------------------------------------------------------------------
+floraai-backend/build/
+floraai-backend/.gradle/
+floraai-backend/out/
+*.class
+hs_err_pid*
+application-local.yml
+application-local.properties
+
+# ---------------------------------------------------------------------------
+# floraai-mobile/ (Expo, React Native, Bun)
+# ---------------------------------------------------------------------------
+floraai-mobile/node_modules/
+floraai-mobile/.expo/
+floraai-mobile/.expo-shared/
+floraai-mobile/dist/
+floraai-mobile/web-build/
+floraai-mobile/ios/
+floraai-mobile/android/
+floraai-mobile/*.p12
+floraai-mobile/*.mobileprovision
+floraai-mobile/*.keystore
+floraai-mobile/*.jks

@@ -1,0 +1,23 @@
+# Deep learning / CV
+torch==2.4.1
+torchvision==0.19.1
+ultralytics==8.3.28
+
+# Numerical / data
+numpy==1.26.4
+pandas==2.2.3
+Pillow==10.4.0
+opencv-python==4.10.0.84
+scikit-learn==1.5.2
+
+# Config & utilities
+pyyaml==6.0.2
+tqdm==4.66.5
+python-dotenv==1.0.1
+
+# Visualization (for evaluation notebooks/confusion matrices)
+matplotlib==3.9.2
+seaborn==0.13.2
+
+# HTTP requests (for downloading datasets)
+requests==2.32.3
